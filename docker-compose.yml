@@ -1,0 +1,32 @@
+version: '3.8'
+ 
+services:
+  flower-app-web:
+    image: thanusri22/flower:v1.1.0
+    container_name: flower-app
+    ports:
+      - "3016:3015"
+    networks:
+      - mynetwork
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/AFF_Docker 
+    depends_on:
+      - "database"
+
+  database:
+    image: mongo:8
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    networks:
+      - mynetwork
+    volumes:
+      - "mongodata:/data/db"
+ 
+networks:
+  mynetwork:
+ 
+volumes:
+  mongodata:
+
+ 
